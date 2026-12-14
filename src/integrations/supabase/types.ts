@@ -25,6 +25,7 @@ export type Database = {
           status: string
           template_name: string
         }
+        ComputedFields: never
         Insert: {
           contact_id?: string | null
           error?: string | null
@@ -67,6 +68,7 @@ export type Database = {
           subscribed: boolean
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
