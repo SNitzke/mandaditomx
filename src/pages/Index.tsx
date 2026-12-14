@@ -8,6 +8,7 @@ import AdminPanel from '@/components/AdminPanel';
 import PetFood from '@/components/PetFood';
 import Tortilleria from '@/components/Tortilleria';
 import GutWell from '@/components/GutWell';
+import CraftBeers from '@/components/CraftBeers';
 import RepeatOrderPrompt from '@/components/RepeatOrderPrompt';
 import SmartOrder from '@/components/SmartOrder';
 import mandaditoLogo from '@/assets/mandadito-logo.png';
@@ -150,6 +151,11 @@ const Index = () => {
         {/* Tortillería */}
         <section id="tortilleria" className="py-6 md:py-12 bg-gradient-to-br from-yellow-50 to-orange-50">
           <Tortilleria />
+        </section>
+
+        {/* Cervezas artesanales */}
+        <section id="cervezas" className="py-6 md:py-12">
+          <CraftBeers />
         </section>
 
         {/* GutWell */}

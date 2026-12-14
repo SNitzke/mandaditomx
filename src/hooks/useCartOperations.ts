@@ -1,3 +1,4 @@
+import { BEER_CATEGORY, beerUnitPrice } from '@/data/craftBeers';
 
 import { useState, useEffect } from 'react';
 import { Product, CartItem, PackageCartItem, PetFoodCartItem, ExtraCartItem, LastOrder } from '@/types/product';
@@ -49,6 +50,14 @@ export const useCartOperations = (initialProducts: Product[]) => {
   useEffect(() => { localStorage.setItem('mi-super-package-cart', JSON.stringify(packageCart)); }, [packageCart]);
   useEffect(() => { localStorage.setItem('mi-super-pet-cart', JSON.stringify(petFoodCart)); }, [petFoodCart]);
   useEffect(() => { localStorage.setItem('mi-super-extras-cart', JSON.stringify(extrasCart)); }, [extrasCart]);
+  // Precio escalonado de cervezas según el total en el carrito
+  useEffect(() => {
+    const total = extrasCart.filter(i => i.category === BEER_CATEGORY).reduce((t, i) => t + i.quantity, 0);
+    const unit = beerUnitPrice(total);
+    if (extrasCart.some(i => i.category === BEER_CATEGORY && i.price !== unit)) {
+      setExtrasCart(prev => prev.map(i => i.category === BEER_CATEGORY ? { ...i, price: unit } : i));
+    }
+  }, [extrasCart]);
   useEffect(() => {
     if (lastOrder) localStorage.setItem('mi-super-last-order', JSON.stringify(lastOrder));
     else localStorage.removeItem('mi-super-last-order');
